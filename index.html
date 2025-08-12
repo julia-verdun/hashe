@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criptografia em Node.js</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="fade-in">🔐 Criptografia com Node.js</h1>
+    </header>
+
+    <main class="container">
+      <section id="introducao" class="card slide-in">
+        <h2>O que é Criptografia?</h2>
+        <p>
+          A criptografia é a prática de proteger informações por meio da
+          codificação. Ela garante sigilo, integridade e autenticidade dos dados.
+        </p>
+      </section>
+
+      <section id="hashing" class="card slide-in">
+        <h2>1. Hash e Senhas</h2>
+        <p>
+          Funções de hash geram impressões digitais únicas e irreversíveis dos dados.
+        </p>
+        <ul>
+          <li><strong>SHA / MD5:</strong> Verificação de integridade.</li>
+          <li><strong>Bcrypt / Argon2:</strong> Hash seguro para senhas.</li>
+        </ul>
+
+        <h3>Exemplo com SHA-256</h3>
+        <pre><code>const hash = crypto.createHash('sha256').update('exemplo').digest('hex');
+console.log(hash);</code></pre>
+
+        <h3>Bcrypt</h3>
+        <pre><code>const bcrypt = require('bcrypt');
+const hash = bcrypt.hashSync('senha123', 10);
+console.log(hash);</code></pre>
+      </section>
+
+      <section id="simetrica" class="card slide-in">
+        <h2>2. Criptografia Simétrica</h2>
+        <p>Usa a mesma chave para criptografar e descriptografar.</p>
+        <pre><code>const cipher = crypto.createCipheriv('aes-256-cbc', chave, iv);
+const criptografado = cipher.update('mensagem', 'utf8', 'hex') + cipher.final('hex');</code></pre>
+      </section>
+
+      <section id="assimetrica" class="card slide-in">
+        <h2>3. Criptografia Assimétrica</h2>
+        <p>Usa chave pública para criptografar e chave privada para descriptografar.</p>
+        <pre><code>const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+const encrypted = crypto.publicEncrypt(publicKey, Buffer.from('mensagem'));</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>💡 Desenvolvido para a atividade de pesquisa | Agosto 2025</p>
+    </footer>
+  </body>
+</html>

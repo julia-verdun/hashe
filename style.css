@@ -1,0 +1,129 @@
+/* Reset e base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #121212;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* Container principal */
+.container {
+  max-width: 960px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 4px solid #00c9a7;
+  animation: slide-down 1s ease;
+}
+
+header h1 {
+  font-size: 2.7em;
+  color: #ffffff;
+}
+
+/* Card de conteúdo */
+.card {
+  background: #1e1e1e;
+  margin-bottom: 25px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgb(77, 6, 6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fade-in 1s forwards;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 30px rgba(0, 201, 167, 0.2);
+}
+
+/* Títulos */
+h2 {
+  color: #99aca9;
+  border-bottom: 1px solid #00c9a74d;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+h3 {
+  color: #5eead4;
+  margin-top: 20px;
+}
+
+/* Lista */
+ul {
+  margin-top: 10px;
+  padding-left: 20px;ss
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+/* Código */
+pre {
+  background: #613434;
+  color: #f1f1f1;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.95em;
+  transition: background 0.3s ease;
+}
+
+pre:hover {
+  background: #000000;
+}
+
+code {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  font-size: 0.9em;
+  color: #ffffff;
+}
+
+/* --- Animações --- */
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 1s ease forwards;
+}
+
+.slide-in {
+  animation: fade-in 1.2s ease forwards;
+}
